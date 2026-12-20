@@ -1,0 +1,68 @@
+:root {
+  --line: light-dark(#00000026, #ffffff2e);
+  --hover: light-dark(#0000000f, #ffffff14);
+  --accent: #7c3aed;
+  --focus: light-dark(#7c3aed, #a78bfa);
+}
+body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+img.icon { object-fit: contain; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+:is(button, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+#browse { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+h2 { margin: 0; font-size: 15px; }
+.primary:focus-visible { outline-offset: 2px; }
+.danger { color: light-dark(#b00020, #ff8a8a); }
+
+#toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+#toolbar button { flex: 1 1 auto; white-space: nowrap; }
+#toolbar .primary { flex-grow: 3; }
+
+#list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+summary, .row { display: flex; align-items: center; min-height: 32px; border-radius: 6px; }
+summary { list-style: none; cursor: pointer; font-weight: 600; padding-inline-start: 4px; background: var(--hover); }
+summary > .icon { width: 14px; opacity: 0.7; transition: transform 0.12s; }
+details[open] > summary > .icon { transform: rotate(90deg); }
+:is(summary, .row):hover { background: light-dark(#0000001a, #ffffff24); }
+.lead { flex: none; display: inline-grid; place-items: center; width: 24px; }
+summary .lead .icon { width: 18px; height: 18px; }
+summary .lead svg { color: var(--focus); }
+button.lead { height: 28px; padding: 0; background: none; border: 0; border-radius: 4px; color: inherit; }
+button.lead:is(:hover, :focus-visible, [aria-expanded="true"]) { background: var(--hover); box-shadow: 0 0 0 1px var(--line); }
+.palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(26px, 1fr)); gap: 2px; padding: 4px; margin-block: 2px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.palette button { height: 28px; padding: 0; background: none; border: 2px solid transparent; border-radius: 6px; color: inherit; }
+.palette button:hover { background: var(--hover); }
+.palette button[aria-pressed="true"] { border-color: var(--focus); }
+.text { flex: 1; min-width: 0; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.count { flex: none; font-weight: 400; font-size: 12px; opacity: 0.75; padding-inline: 6px; }
+.items { margin-inline-start: 20px; border-inline-start: 1px solid var(--line); padding-inline-start: 4px; }
+.open { display: block; background: none; border: 0; color: inherit; padding: 6px 4px; }
+.tool { flex: none; width: 28px; height: 28px; padding: 0; background: none; border: 0; border-radius: 4px; color: inherit; opacity: 0.6; }
+.tool .icon { width: 14px; height: 14px; }
+.tool:is(:hover, :focus-visible) { opacity: 1; background: var(--hover); }
+
+#markers { flex-wrap: wrap; }
+#icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 2px; }
+#icons label { display: block; cursor: pointer; position: relative; }
+#icons input { position: absolute; opacity: 0; }
+#icons span { display: grid; place-items: center; height: 34px; border: 2px solid transparent; border-radius: 6px; }
+#icons span .icon { width: 20px; height: 20px; }
+#icons span:hover { background: var(--hover); }
+#icons input:checked + span { border-color: var(--focus); background: var(--hover); }
+#icons input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+label.check { display: flex; align-items: center; gap: 8px; }
+.hint { opacity: 0.8; }
+#notice { position: fixed; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: light-dark(#f0f0f4, #2b2a33); border-top: 1px solid var(--line); }
+#notice span { min-width: 0; overflow-wrap: anywhere; }
+body:has(#notice:not([hidden])) { padding-bottom: 80px; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.items .hint { font-size: 12px; padding: 8px; }
+@media (max-width: 280px) {
+  .count { display: none; }
+  @media (hover: hover) {
+    :is(summary, .row):not(:hover, :focus-within) .tool { display: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { summary > .icon { transition: none; } }

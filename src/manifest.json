@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "name": "Nametag",
+  "version": "0.4.0",
+  "description": "Rename, colour and group tabs, and save pages that label themselves.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tab-labels@etherealcarnivore",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["tabs", "tabGroups", "sessions", "storage", "menus"],
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "background": { "scripts": ["saved.js", "labels.js", "background.js"] },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_end" }
+  ],
+  "browser_action": {
+    "default_title": "Label this tab",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg",
+    "default_area": "navbar"
+  },
+  "sidebar_action": {
+    "default_title": "Nametag",
+    "default_panel": "sidebar.html",
+    "default_icon": "icon.svg",
+    "open_at_install": false
+  },
+  "commands": {
+    "_execute_sidebar_action": {
+      "suggested_key": { "default": "Alt+Shift+N" },
+      "description": "Show or hide the saved pages"
+    },
+    "label-tab": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Rename, colour or group the current tab"
+    }
+  }
+}

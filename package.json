@@ -1,0 +1,23 @@
+{
+  "name": "nametag",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Firefox extension to rename, colour and group tabs.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "web-ext lint --source-dir src",
+    "test": "node --test \"tests/unit/*.test.js\" \"tests/arch/*.test.js\"",
+    "test:e2e": "node tests/e2e/run.js",
+    "screenshots": "node tests/e2e/screenshots.js",
+    "audit": "npm audit --audit-level=high && npm audit signatures",
+    "check": "npm run lint && npm test && npm run test:e2e",
+    "sign": "npm run check && web-ext sign --channel=unlisted --source-dir src"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "4.51.0",
+    "web-ext": "10.10.0"
+  }
+}

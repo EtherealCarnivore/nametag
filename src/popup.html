@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Label tab</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <form id="form">
+      <label>Name
+        <input id="name" type="text" autocomplete="off" autofocus>
+      </label>
+
+      <fieldset>
+        <legend>Colour</legend>
+        <div id="markers"></div>
+      </fieldset>
+
+      <label>Group
+        <select id="group">
+          <option value="none">No group</option>
+          <option value="new">New group…</option>
+        </select>
+      </label>
+
+      <div id="group-options" hidden>
+        <label>Group name
+          <input id="group-name" type="text" autocomplete="off">
+        </label>
+        <label>Group colour
+          <select id="group-color">
+            <option>blue</option>
+            <option>cyan</option>
+            <option>green</option>
+            <option>yellow</option>
+            <option>orange</option>
+            <option>red</option>
+            <option>pink</option>
+            <option>purple</option>
+            <option>grey</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="selection" hidden></p>
+      <p id="error" role="alert" hidden></p>
+
+      <div class="actions">
+        <button id="reset" type="button">Reset name and colour</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+    <script src="saved.js"></script>
+    <script src="labels.js"></script>
+    <script src="ui.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

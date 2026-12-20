@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Nametag</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="sidebar.css">
+  </head>
+  <body class="fluid">
+    <div id="browse">
+      <div id="toolbar">
+        <button id="save-tab" type="button" class="primary">Save this tab</button>
+        <button id="add-folder" type="button">New folder</button>
+      </div>
+      <main id="list"></main>
+      <p id="empty" class="hint" hidden>
+        Nothing saved yet. Open a page or a trade search and save it: tabs showing it will get its name and colour.
+      </p>
+      <footer>
+        <button id="export" type="button">Export backup</button>
+        <button id="import" type="button">Import backup</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </footer>
+    </div>
+
+    <form id="form" hidden>
+      <h2 id="form-title"></h2>
+      <label>Name shown on the tab
+        <input id="name" type="text" placeholder="For example: Wand live search" autocomplete="off" maxlength="200" required>
+      </label>
+
+      <fieldset>
+        <legend>Colour</legend>
+        <div id="markers"></div>
+      </fieldset>
+
+      <label>Folder
+        <select id="folder"></select>
+      </label>
+      <label id="new-folder" hidden>New folder name
+        <input id="new-folder-name" type="text" autocomplete="off" maxlength="200">
+      </label>
+
+      <label>Address
+        <input id="url" type="text" autocomplete="off" spellcheck="false" required>
+      </label>
+      <p id="no-search" class="hint" hidden>
+        This address has no search in it yet. Run the search on the trade site first, then save the tab.
+      </p>
+      <label class="check">
+        <input id="below" type="checkbox">
+        Also label every page under this address
+      </label>
+
+      <p id="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="cancel" type="button">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+
+    <form id="folder-form" hidden>
+      <h2 id="folder-title"></h2>
+      <label>Folder name
+        <input id="folder-name" type="text" autocomplete="off" maxlength="200" required>
+      </label>
+      <fieldset>
+        <legend>Icon</legend>
+        <div id="icons"></div>
+      </fieldset>
+      <button id="choose-image" type="button">Use your own image</button>
+      <input id="image-file" type="file" accept="image/*" hidden>
+      <p id="folder-error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="folder-cancel" type="button">Cancel</button>
+        <button type="submit" class="primary">Save folder</button>
+      </div>
+      <button id="delete-folder" type="button" class="danger"></button>
+    </form>
+
+    <div id="notice" role="status" hidden>
+      <span id="notice-text"></span>
+      <button id="undo" type="button">Undo</button>
+    </div>
+
+    <script src="saved.js"></script>
+    <script src="labels.js"></script>
+    <script src="icons.js"></script>
+    <script src="ui.js"></script>
+    <script src="sidebar.js"></script>
+  </body>
+</html>

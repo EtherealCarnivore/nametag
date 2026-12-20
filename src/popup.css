@@ -1,0 +1,20 @@
+:root { color-scheme: light dark; font: 14px system-ui, sans-serif; }
+body { width: 350px; margin: 0; padding: 14px; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body.fluid { width: auto; }
+form, #group-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+label { display: grid; gap: 4px; }
+input[type="text"], select, button { font: inherit; padding: 6px 8px; box-sizing: border-box; }
+fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+legend { padding: 0 0 4px; }
+#markers { display: flex; justify-content: space-between; }
+#markers label { display: block; cursor: pointer; }
+#markers input { position: absolute; opacity: 0; }
+#markers span { display: block; padding: 4px; font-size: 18px; line-height: 1; border: 2px solid transparent; border-radius: 6px; }
+.none::before { content: ""; display: block; box-sizing: border-box; width: 1em; height: 1em; margin: 0 auto; border: 2px dashed currentColor; border-radius: 50%; opacity: 0.7; }
+#markers input:checked + span { border-color: currentColor; }
+#markers input:focus-visible + span { outline: 2px solid #8b5cf6; }
+p { margin: 0; }
+[role="alert"] { color: light-dark(#b00020, #ff8a8a); }
+.actions { display: flex; justify-content: space-between; gap: 8px; }
+.primary { background: #7c3aed; color: #fff; border: 0; border-radius: 4px; padding: 6px 16px; }

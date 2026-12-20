@@ -1,0 +1,27 @@
+/* Colours whole tabs based on the marker the extension puts in the title.
+   Goes in <Firefox profile>/chrome/userChrome.css and needs
+   toolkit.legacyUserProfileCustomizations.stylesheets = true. */
+.tabbrowser-tab {
+  &[label^="🔴"] { --mark: #c62839; --mark-text: #fff; }
+  &[label^="🟠"] { --mark: #b8500a; --mark-text: #fff; }
+  &[label^="🟡"] { --mark: #f2c94c; --mark-text: #1a1a1a; }
+  &[label^="🟢"] { --mark: #1f7a3d; --mark-text: #fff; }
+  &[label^="🔵"] { --mark: #1f5fd0; --mark-text: #fff; }
+  &[label^="🟣"] { --mark: #7a3fc4; --mark-text: #fff; }
+  &[label^="🟤"] { --mark: #7a4a2b; --mark-text: #fff; }
+
+  &:is([label^="🔴"], [label^="🟠"], [label^="🟡"], [label^="🟢"], [label^="🔵"], [label^="🟣"], [label^="🟤"]) {
+    & .tab-background {
+      background: color-mix(in srgb, var(--mark) 70%, black) !important;
+    }
+    &:hover .tab-background {
+      background: color-mix(in srgb, var(--mark) 85%, black) !important;
+    }
+    &[selected] .tab-background {
+      background: var(--mark) !important;
+      outline: 2px solid #fff !important;
+      outline-offset: -2px !important;
+    }
+    & .tab-content { color: var(--mark-text) !important; }
+  }
+}
